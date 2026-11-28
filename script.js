@@ -77,6 +77,31 @@ const PROJETOS = [
     ],
   },
   {
+    id: 'analytica',
+    nome: 'Analytica',
+    chamada: 'Recrutamento com ajuda de inteligência artificial',
+    formato: 'navegador',
+    tags: ['Recrutamento', 'Inteligência artificial', 'Sistema web'],
+    resumo: 'Sistema para empresas contratarem com mais precisão: organiza as vagas e analisa currículos com ajuda de inteligência artificial.',
+    desafio: 'Uma vaga pode receber centenas de currículos. Ler um por um leva dias, e a escolha acaba dependendo de impressão.',
+    solucao: 'O Analytica lê os currículos, compara com o que a vaga pede e mostra por que cada candidato combina ou não. A decisão continua com o recrutador, agora com dados.',
+    funcionalidades: [
+      'Cadastro e acompanhamento de vagas',
+      'Triagem de currículos com inteligência artificial',
+      'Explicação clara de cada análise',
+    ],
+    ficha: { 'Para quem': 'Equipes de recrutamento', Status: 'No ar' },
+    link: 'https://analytica-indol.vercel.app/',
+    cor: '#032D3D',
+    botao: 'Quero um sistema assim',
+    prints: [
+      // salve os prints em projetos/ com estes nomes e eles aparecem sozinhos
+      { src: 'projetos/analytica-1.png', legenda: 'Tela inicial' },
+      { src: 'projetos/analytica-2.png', legenda: 'Vagas' },
+      { src: 'projetos/analytica-3.png', legenda: 'Análise de currículos' },
+    ],
+  },
+  {
     id: 'plannexus',
     nome: 'Plannexus',
     chamada: 'Aplicativo para organizar festas e eventos',
@@ -166,8 +191,13 @@ function vitrine(p) {
   v.innerHTML = tres.map((x) => `<div class="celular"><img src="${esc(x.src)}" alt="" /></div>`).join('');
 }
 
+// capa com o nome do projeto, usada enquanto não houver prints
+function capaHTML(p) {
+  return `<div class="capa" style="--cor:${esc(p.cor)}"><strong>${esc(p.nome)}</strong><span>${esc(p.chamada || '')}</span></div>`;
+}
+
 function galeria(p) {
-  if (!p.okPrints.length) return `<div class="galeria-celular" style="--cor:${esc(p.cor)}"><p style="color:#fff">Prints em breve.</p></div>`;
+  if (!p.okPrints.length) return `<div class="navegador"><div class="nav-barra"><i></i><i></i><i></i></div>${capaHTML(p)}</div>`;
   if (p.formato === 'navegador') {
     const [prim, ...resto] = p.okPrints;
     const bt = (x, cls) => `<button type="button" class="${cls}" data-zoom-src="${esc(x.src)}" aria-label="Ampliar: ${esc(x.legenda || p.nome)}"><img src="${esc(x.src)}" alt="${esc(x.legenda || p.nome)}" loading="lazy" /></button>`;
@@ -206,7 +236,7 @@ function caseHTML(p) {
 function destaqueHTML(p) {
   const capa = p.okPrints[0];
   return `<a class="destaque" href="projetos.html#${esc(p.id)}" style="--cor:${esc(p.cor)}">
-      <div class="destaque-img ${p.formato === 'celular' ? 'em-celular' : ''}">${capa ? (p.formato === 'celular'
+      <div class="destaque-img ${p.formato === 'celular' ? 'em-celular' : ''}">${!capa ? `<div class="capa capa-mini"><strong>${esc(p.nome)}</strong></div>` : ''}${capa ? (p.formato === 'celular'
         ? p.okPrints.slice(0, 3).map((x) => `<div class="celular"><img src="${esc(x.src)}" alt="" loading="lazy" /></div>`).join('')
         : `<img src="${esc(capa.src)}" alt="" loading="lazy" />`) : ''}</div>
       <div class="destaque-txt">
