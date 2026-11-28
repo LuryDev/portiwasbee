@@ -86,19 +86,18 @@ const PROJETOS = [
     desafio: 'Uma vaga pode receber centenas de currículos. Ler um por um leva dias, e a escolha acaba dependendo de impressão.',
     solucao: 'O Analytica lê os currículos, compara com o que a vaga pede e mostra por que cada candidato combina ou não. A decisão continua com o recrutador, agora com dados.',
     funcionalidades: [
-      'Cadastro e acompanhamento de vagas',
-      'Triagem de currículos com inteligência artificial',
-      'Explicação clara de cada análise',
+      'Até 50 currículos analisados de uma vez, sem cadastro',
+      'Nota de cada candidato, com o motivo de cada ponto',
+      'Áreas separadas para empresas e candidatos',
     ],
     ficha: { 'Para quem': 'Equipes de recrutamento', Status: 'No ar' },
     link: 'https://analytica-indol.vercel.app/',
-    cor: '#032D3D',
+    cor: '#1A2FC4',
     botao: 'Quero um sistema assim',
     prints: [
-      // salve os prints em projetos/ com estes nomes e eles aparecem sozinhos
-      { src: 'projetos/analytica-1.png', legenda: 'Tela inicial' },
-      { src: 'projetos/analytica-2.png', legenda: 'Vagas' },
-      { src: 'projetos/analytica-3.png', legenda: 'Análise de currículos' },
+      { src: 'projetos/analytica-1.png', legenda: 'Página inicial' },
+      { src: 'projetos/analytica-2.png', legenda: 'Por que usar o Analytica' },
+      { src: 'projetos/analytica-3.png', legenda: 'Triagem de currículos' },
     ],
   },
   {
