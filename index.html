@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasBee · A gente desenha, programa e põe no ar</title>
+  <meta name="description" content="Time de cinco pessoas que cria sites, sistemas, aplicativos e portfólios digitais para pequenos negócios e profissionais. Veja o Plannexus por dentro." />
+  <meta name="theme-color" content="#002F49" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002F49'/><rect x='6' y='9' width='20' height='3' fill='%23D62829'/><rect x='6' y='14.5' width='20' height='3' fill='%23F67F00'/><rect x='6' y='20' width='20' height='3' fill='%23FCBF4A'/></svg>" />
+  <!-- Aplica o tema salvo antes de desenhar a página (evita "piscar" claro → escuro) -->
+  <script>
+    try {
+      const t = localStorage.getItem('wasbee-tema');
+      if (t === 'escuro' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.tema = 'escuro';
+    } catch (e) { /* navegador sem armazenamento: segue o padrão */ }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="#inicio" aria-label="WasBee, início">Was<span>Bee</span></a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Como trabalhamos</a>
+        <button type="button" class="tema" id="tema" aria-label="Ativar tema escuro">
+          <svg class="i-lua" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+          <svg class="i-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        </button>
+        <a href="#orcamento" class="btn btn-laranja btn-p">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ================= TOPO ================= -->
+    <section class="hero" id="inicio">
+      <div class="hero-in">
+        <div class="hero-texto">
+         
+          <h1>A gente desenha, programa e põe no ar.</h1>
+          <p>Sites, sistemas, aplicativos e portfólios digitais para pequenos negócios. Quem atende você é quem constrói.</p>
+          <div class="acoes">
+            <a class="btn btn-laranja" href="#projetos">Ver nossos projetos</a>
+            <a class="btn btn-contorno" href="#orcamento">Pedir orçamento</a>
+          </div>
+        </div>
+        <div class="hero-vitrine" id="vitrine" aria-hidden="true"><!-- montado pelo script com o projeto em destaque --></div>
+      </div>
+      <div class="faixas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="projetos" id="projetos" aria-labelledby="t-projetos">
+      <div class="sec-cabeca">
+        <h2 id="t-projetos">Projetos</h2>
+        <p>Telas reais dos projetos. Toque para ampliar.</p>
+      </div>
+      <div id="lista-projetos"></div>
+      <a class="proximo-projeto" href="#orcamento">
+        <span class="faixas faixas-mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <strong>Seu projeto pode ser o próximo desta lista.</strong>
+      </a>
+    </section>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="servicos" id="servicos" aria-labelledby="t-servicos">
+      <div class="sec-cabeca">
+        <h2 id="t-servicos">O que fazemos</h2>
+        <p>Não sabe qual escolher? A gente ajuda na primeira conversa.</p>
+      </div>
+      <ul class="grade-servicos" id="grade-servicos"></ul>
+    </section>
+
+    <!-- ================= PROCESSO ================= -->
+    <section class="processo" id="processo" aria-labelledby="t-processo">
+      <div class="sec-cabeca">
+        <h2 id="t-processo">Como trabalhamos</h2>
+        <p>Você acompanha cada etapa.</p>
+      </div>
+      <ol class="passos">
+        <li><h3>Conversa</h3><p>Você conta a ideia, a gente entende o negócio.</p></li>
+        <li><h3>Proposta</h3><p>O que será feito, o valor e o prazo, por escrito.</p></li>
+        <li><h3>Telas e construção</h3><p>Você aprova o visual antes de construirmos.</p></li>
+        <li><h3>No ar e com suporte</h3><p>Publicamos e seguimos por perto.</p></li>
+      </ol>
+    </section>
+
+    <!-- ================= CHAMADA ================= -->
+    <section class="chamada" aria-labelledby="t-chamada">
+      <h2 id="t-chamada">Sabe aquela ideia do “um dia eu faço”?</h2>
+      <a class="btn btn-amarelo" href="#orcamento">Contar minha ideia</a>
+    </section>
+
+    <!-- ================= ORÇAMENTO ================= -->
+    <section class="orcamento" id="orcamento" aria-labelledby="t-orcamento">
+      <div class="orc-texto">
+        <h2 id="t-orcamento">Conta pra gente</h2>
+        <p>A mensagem chega pronta no nosso WhatsApp. Sem compromisso.</p>
+        <ul class="canais" id="canais"></ul>
+      </div>
+      <form class="form" id="form-orcamento" novalidate>
+        <label><span>Seu nome</span><input name="nome" required autocomplete="name" /></label>
+        <label><span>Empresa ou profissão <span class="opc">(opcional)</span></span><input name="empresa" autocomplete="organization" placeholder="Ex.: confeitaria, clínica, fotógrafo" /></label>
+        <label><span>Seu WhatsApp</span><input name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" /></label>
+        <label><span>O que você precisa</span>
+          <select name="servico" id="sel-servico"><option value="">Escolha um serviço</option></select>
+        </label>
+        <label class="cheio"><span>Conte a ideia</span><textarea name="mensagem" rows="4" required placeholder="Ex.: quero um site para mostrar meus bolos e receber encomendas pelo WhatsApp"></textarea></label>
+        <p class="form-erro" id="form-erro" role="alert"></p>
+        <button class="btn btn-laranja cheio" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="faixas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="rodape-in">
+      <div>
+        <span class="marca">Was<span>Bee</span></span>
+        <p>Sites, sistemas, aplicativos e portfólios digitais.</p>
+      </div>
+      <nav aria-label="Rodapé"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#processo">Como trabalhamos</a><a href="#orcamento">Orçamento</a></nav>
+      <p id="ano"></p>
+    </div>
+  </footer>
+
+  <a class="zap" id="zap" href="#orcamento" aria-label="Falar no WhatsApp" hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <!-- Tela ampliada (ao tocar num print) -->
+  <dialog class="zoom" id="zoom" aria-label="Tela ampliada">
+    <button type="button" class="zoom-fechar" id="zoom-fechar" aria-label="Fechar">×</button>
+    <img id="zoom-img" alt="" />
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
