@@ -3,7 +3,9 @@
    1) CONTATOS: preencha (vazio = não aparece)
    2) SERVIÇOS: textos dos cartões
    3) PROJETOS: para adicionar, copie o bloco do Plannexus.
-      Aparecem na ordem da lista. O topo do site usa o primeiro com formato 'celular'.
+      Aparecem na ordem da lista (página Projetos e destaques do início).
+      O topo do início usa o primeiro com formato 'celular'.
+   4) DÚVIDAS: perguntas frequentes da página inicial
    ========================================================== */
 
 const CONTATOS = {
@@ -41,7 +43,9 @@ const SERVICOS = [
 
 const PROJETOS = [
   {
+    id: 'atrazul',
     nome: 'Atrazul e Azuli',
+    chamada: '1º lugar na apresentação de projetos da Azul',
     formato: 'navegador',
     tags: ['Companhia aérea', 'Premiado', 'Seletiva Azul 2026'],
     premio: {
@@ -61,7 +65,7 @@ const PROJETOS = [
       'Entender o mesmo problema escrito de jeitos diferentes',
     ],
     ficha: { 'Para quem': 'Companhia aérea', Ano: '2026' },
-    link: '',                      // cole aqui o endereço do Atrazul para aparecer o botão "Abrir"
+    link: '',                      // endereço do site (guardado para uso futuro)
     cor: '#0A1B4D',
     botao: 'Quero um sistema assim',
     prints: [
@@ -73,7 +77,9 @@ const PROJETOS = [
     ],
   },
   {
+    id: 'plannexus',
     nome: 'Plannexus',
+    chamada: 'Aplicativo para organizar festas e eventos',
     formato: 'celular',            // 'celular' (prints de app) ou 'navegador' (prints de site)
     tags: ['Aplicativo', 'Projeto de TCC', 'Eventos'],
     resumo: 'App para organizar festas e eventos, com o Nexus, um assistente que ajuda a planejar.',
@@ -96,14 +102,24 @@ const PROJETOS = [
   },
 ];
 
+const DUVIDAS = [
+  ['Quanto custa?', 'Depende do que o projeto precisa. Depois da primeira conversa você recebe o valor fechado, por escrito.'],
+  ['Quanto tempo demora?', 'Uma landing page ou portfólio fica pronto em poucas semanas. Sistemas e apps, a gente combina por etapas.'],
+  ['Preciso ter domínio e hospedagem?', 'Não. A gente orienta e cuida da publicação para você.'],
+  ['Consigo mudar textos e fotos depois?', 'Sim. Você pode pedir ajustes ou ter o plano de manutenção mensal.'],
+  ['Vocês atendem fora da minha cidade?', 'Sim. Tudo é feito on-line, por chamada e WhatsApp.'],
+];
+
 /* ---------------- daqui para baixo não precisa mexer ---------------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const existe = (src) => new Promise((ok) => { if (!src) return ok(false); const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = src; });
+const $ = (id) => document.getElementById(id);
 const zapNumero = CONTATOS.whatsapp.replace(/\D/g, '');
+const linkZap = (texto) => `https://wa.me/${zapNumero}?text=${encodeURIComponent(texto)}`;
 
-// ---- Tema claro/escuro (lembra a escolha neste navegador) ----
+// ---- Tema claro/escuro ----
 const raiz = document.documentElement;
-const botaoTema = document.getElementById('tema');
+const botaoTema = $('tema');
 const atualizaBotao = () => {
   const escuro = raiz.dataset.tema === 'escuro';
   botaoTema.setAttribute('aria-label', escuro ? 'Ativar tema claro' : 'Ativar tema escuro');
@@ -117,14 +133,23 @@ botaoTema.addEventListener('click', () => {
 });
 atualizaBotao();
 
+// ---- Botões de WhatsApp: com número, abrem o WhatsApp; sem número, levam ao formulário ----
+function ligaZap(raizEl = document) {
+  if (!zapNumero) return;
+  raizEl.querySelectorAll('[data-zap]').forEach((a) => {
+    a.href = linkZap(a.dataset.zap);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+}
+
 // ---- Tela ampliada ----
-const zoom = document.getElementById('zoom');
+const zoom = $('zoom');
 const abrirZoom = (src, alt) => {
-  const img = document.getElementById('zoom-img');
+  const img = $('zoom-img');
   img.src = src; img.alt = alt;
   if (zoom.showModal) zoom.showModal(); else window.open(src, '_blank');
 };
-document.getElementById('zoom-fechar').addEventListener('click', () => zoom.close());
+$('zoom-fechar').addEventListener('click', () => zoom.close());
 zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
 
 // ---- Projetos ----
@@ -135,11 +160,10 @@ async function prepara(p) {
 }
 
 function vitrine(p) {
-  const v = document.getElementById('vitrine');
+  const v = $('vitrine');
   const tres = p.okPrints.slice(0, 3);
-  if (!tres.length) return;
-  v.innerHTML = tres.map((x) => `<div class="celular"><img src="${esc(x.src)}" alt="" /></div>`).join('')
-    + ``;
+  if (!v || !tres.length) return;
+  v.innerHTML = tres.map((x) => `<div class="celular"><img src="${esc(x.src)}" alt="" /></div>`).join('');
 }
 
 function galeria(p) {
@@ -159,70 +183,103 @@ function galeria(p) {
 function caseHTML(p) {
   const el = document.createElement('article');
   el.className = 'case';
+  if (p.id) el.id = p.id;
   el.innerHTML = `
     <div class="case-galeria">${galeria(p)}</div>
     <div class="case-info">
       <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-      <h3>${esc(p.nome)}</h3>
+      <h2>${esc(p.nome)}</h2>
       <p class="resumo">${esc(p.resumo)}</p>
       ${p.premio ? `<div class="premio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0V3Zm-3 1h3v3a3 3 0 0 1-3-3Zm13 0h3a3 3 0 0 1-3 3V4Zm-6 9h2v3h3v3H8v-3h3v-3Z"/></svg><div><strong>${esc(p.premio.titulo)}</strong><p>${esc(p.premio.texto)}</p></div></div>` : ''}
-      ${p.desafio ? `<div class="bloco"><h4>O problema</h4><p>${esc(p.desafio)}</p></div>` : ''}
-      ${p.solucao ? `<div class="bloco"><h4>O que construímos</h4><p>${esc(p.solucao)}</p>${p.funcionalidades?.length ? `<ul>${p.funcionalidades.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>` : ''}
-      ${p.dificuldades?.length ? `<div class="bloco"><h4>O mais difícil</h4><ul>${p.dificuldades.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+      ${p.desafio ? `<div class="bloco"><h3>O problema</h3><p>${esc(p.desafio)}</p></div>` : ''}
+      ${p.solucao ? `<div class="bloco"><h3>O que construímos</h3><p>${esc(p.solucao)}</p>${p.funcionalidades?.length ? `<ul>${p.funcionalidades.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+      ${p.dificuldades?.length ? `<div class="bloco"><h3>O mais difícil</h3><ul>${p.dificuldades.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
       ${p.ficha ? `<dl class="ficha">${Object.entries(p.ficha).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
       <div class="acoes">
-        ${p.link ? `` : ''}
-        <a class="btn btn-contorno" href="#orcamento">${esc(p.botao || 'Quero um projeto assim')}</a>
+        <a class="btn btn-laranja" href="index.html#orcamento" data-zap="${esc(`Oi, WasBee! Vi o ${p.nome} no site e quero algo parecido.`)}">${esc(p.botao || 'Quero um projeto assim')}</a>
       </div>
     </div>`;
   el.querySelectorAll('[data-zoom-src]').forEach((b) => b.addEventListener('click', () => abrirZoom(b.dataset.zoomSrc, b.getAttribute('aria-label'))));
   return el;
 }
 
+function destaqueHTML(p) {
+  const capa = p.okPrints[0];
+  return `<a class="destaque" href="projetos.html#${esc(p.id)}" style="--cor:${esc(p.cor)}">
+      <div class="destaque-img ${p.formato === 'celular' ? 'em-celular' : ''}">${capa ? (p.formato === 'celular'
+        ? p.okPrints.slice(0, 3).map((x) => `<div class="celular"><img src="${esc(x.src)}" alt="" loading="lazy" /></div>`).join('')
+        : `<img src="${esc(capa.src)}" alt="" loading="lazy" />`) : ''}</div>
+      <div class="destaque-txt">
+        ${p.premio ? '<span class="tag tag-premio">Premiado</span>' : `<span class="tag">${esc((p.tags || [])[0] || '')}</span>`}
+        <h3>${esc(p.nome)}</h3>
+        <p>${esc(p.chamada || p.resumo)}</p>
+        <span class="link-seta">Ver projeto</span>
+      </div>
+    </a>`;
+}
+
 (async () => {
+  if (!$('vitrine') && !$('grade-destaques') && !$('lista-projetos')) return;
   const projetos = await Promise.all(PROJETOS.map(prepara));
   const destaque = projetos.find((p) => p.formato === 'celular' && p.okPrints.length);
   if (destaque) vitrine(destaque);
-  const lista = document.getElementById('lista-projetos');
-  projetos.forEach((p) => lista.appendChild(caseHTML(p)));
+  if ($('grade-destaques')) { $('grade-destaques').innerHTML = projetos.map(destaqueHTML).join(''); }
+  const lista = $('lista-projetos');
+  if (lista) {
+    projetos.forEach((p) => lista.appendChild(caseHTML(p)));
+    ligaZap(lista);
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  }
 })();
 
-// ---- Serviços ----
-document.getElementById('grade-servicos').innerHTML = SERVICOS.map((s) =>
-  `<li style="--c:${s.cor}" class="${s.novo ? 'novo' : ''}">${s.novo ? '<span class="selo">Novo</span>' : ''}<h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p><p class="para">Para: ${esc(s.para)}</p></li>`).join('');
-document.getElementById('sel-servico').insertAdjacentHTML('beforeend',
-  SERVICOS.map((s) => `<option>${esc(s.nome)}</option>`).join('') + '<option>Ainda não sei, quero ajuda para decidir</option>');
+// ---- Serviços (início) ----
+if ($('grade-servicos')) {
+  $('grade-servicos').innerHTML = SERVICOS.map((s) =>
+    `<li style="--c:${s.cor}" class="${s.novo ? 'novo' : ''}">${s.novo ? '<span class="selo">Novo</span>' : ''}<h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p><p class="para">Para: ${esc(s.para)}</p><a class="link-seta" href="#orcamento" data-servico="${esc(s.nome)}" data-zap="${esc(`Oi, WasBee! Quero um orçamento de ${s.nome.toLowerCase()}.`)}">Pedir orçamento</a></li>`).join('');
+  // sem WhatsApp configurado: o link leva ao formulário já com o serviço escolhido
+  $('grade-servicos').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-servico]');
+    if (a && !zapNumero) $('sel-servico').value = a.dataset.servico;
+  });
+}
+if ($('sel-servico')) {
+  $('sel-servico').insertAdjacentHTML('beforeend',
+    SERVICOS.map((s) => `<option>${esc(s.nome)}</option>`).join('') + '<option>Ainda não sei, quero ajuda para decidir</option>');
+}
 
-// ---- Contatos ----
+// ---- Dúvidas (início) ----
+if ($('lista-duvidas')) {
+  $('lista-duvidas').innerHTML = DUVIDAS.map(([p, r]) => `<details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('');
+}
+
+// ---- Contatos no rodapé ----
 const canais = [];
 if (zapNumero) canais.push(`<li><a href="https://wa.me/${zapNumero}" target="_blank" rel="noopener">WhatsApp</a></li>`);
 if (CONTATOS.email) canais.push(`<li><a href="mailto:${esc(CONTATOS.email)}">${esc(CONTATOS.email)}</a></li>`);
 if (CONTATOS.instagram) canais.push(`<li><a href="https://instagram.com/${esc(CONTATOS.instagram.replace('@', ''))}" target="_blank" rel="noopener">@${esc(CONTATOS.instagram.replace('@', ''))}</a></li>`);
-document.getElementById('canais').innerHTML = canais.join('');
-if (zapNumero) {
-  const z = document.getElementById('zap');
-  z.href = `https://wa.me/${zapNumero}?text=${encodeURIComponent('Oi, WasBee! Vi o portfólio e quero conversar sobre um projeto.')}`;
-  z.target = '_blank'; z.rel = 'noopener'; z.hidden = false;
-}
+$('canais').innerHTML = canais.join('');
+ligaZap();
 
 // ---- Formulário: monta a mensagem e abre o WhatsApp (ou o e-mail) ----
-document.getElementById('form-orcamento').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const erro = document.getElementById('form-erro');
-  if (!f.get('nome').trim() || !f.get('mensagem').trim()) { erro.textContent = 'Preencha seu nome e conte um pouco da ideia.'; return; }
-  erro.textContent = '';
-  const texto = [
-    'Oi, WasBee! Vim pelo portfólio e quero um orçamento.',
-    `Nome: ${f.get('nome')}`,
-    f.get('empresa') && `Empresa/profissão: ${f.get('empresa')}`,
-    f.get('whats') && `WhatsApp: ${f.get('whats')}`,
-    f.get('servico') && `Serviço: ${f.get('servico')}`,
-    `Ideia: ${f.get('mensagem')}`,
-  ].filter(Boolean).join('\n');
-  if (zapNumero) window.open(`https://wa.me/${zapNumero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-  else if (CONTATOS.email) window.location.href = `mailto:${CONTATOS.email}?subject=${encodeURIComponent('Orçamento pelo portfólio')}&body=${encodeURIComponent(texto)}`;
-  else erro.textContent = 'O WhatsApp da WasBee ainda não foi configurado no site.';
-});
+if ($('form-orcamento')) {
+  $('form-orcamento').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const erro = $('form-erro');
+    if (!f.get('nome').trim() || !f.get('mensagem').trim()) { erro.textContent = 'Preencha seu nome e conte um pouco da ideia.'; return; }
+    erro.textContent = '';
+    const texto = [
+      'Oi, WasBee! Vim pelo site e quero um orçamento.',
+      `Nome: ${f.get('nome')}`,
+      f.get('empresa') && `Empresa/profissão: ${f.get('empresa')}`,
+      f.get('whats') && `WhatsApp: ${f.get('whats')}`,
+      f.get('servico') && `Serviço: ${f.get('servico')}`,
+      `Ideia: ${f.get('mensagem')}`,
+    ].filter(Boolean).join('\n');
+    if (zapNumero) window.open(linkZap(texto), '_blank', 'noopener');
+    else if (CONTATOS.email) window.location.href = `mailto:${CONTATOS.email}?subject=${encodeURIComponent('Orçamento pelo site')}&body=${encodeURIComponent(texto)}`;
+    else erro.textContent = 'O WhatsApp da WasBee ainda não foi configurado no site.';
+  });
+}
 
-document.getElementById('ano').textContent = `© ${new Date().getFullYear()} WasBee`;
+$('ano').textContent = `© ${new Date().getFullYear()} WasBee`;
