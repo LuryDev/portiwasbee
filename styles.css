@@ -153,7 +153,8 @@ section > .formas { position: absolute; inset: 0; max-width: none; margin: 0; ov
 :root[data-tema="escuro"] .link-seta:hover { color: var(--amarelo); }
 
 /* ---------- Destaques (início) ---------- */
-.grade-destaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.grade-destaques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 760px) { .grade-destaques { grid-template-columns: 1fr; } }
 .destaque { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--superficie); border: 1px solid var(--linha); text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
 .destaque:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px var(--sombra); }
 .destaque-img { position: relative; aspect-ratio: 16 / 10; background: var(--cor, var(--azure)); overflow: hidden; }
