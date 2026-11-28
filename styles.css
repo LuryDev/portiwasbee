@@ -299,9 +299,11 @@ section > .formas { position: absolute; inset: 0; max-width: none; margin: 0; ov
 .zap { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45); }
 
 /* Tela ampliada */
-.zoom { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; overflow: visible; }
+.zoom { border: 0; padding: 0; margin: 0; background: transparent; width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden; }
+.zoom[open] { display: grid; place-items: center; }
 .zoom::backdrop { background: rgba(11, 0, 65, .85); }
-.zoom img { max-height: 88vh; max-width: 92vw; width: auto; border-radius: 18px; border: 6px solid #0B0B14; }
-.zoom-fechar { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--amarelo); color: var(--azure); font-size: 26px; line-height: 1; cursor: pointer; }
+.zoom-caixa { position: relative; max-width: 92vw; }
+.zoom img { display: block; max-height: 86dvh; max-width: 92vw; width: auto; height: auto; border-radius: 14px; border: 4px solid #0B0B14; background: #fff; }
+.zoom-fechar { position: absolute; top: -16px; right: -16px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--amarelo); color: var(--azure); font-size: 26px; line-height: 1; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body, .btn, .galeria-celular .celular, .destaque { transition: none; } }
