@@ -69,7 +69,7 @@ const PROJETOS = [
     cor: '#0A1B4D',
     botao: 'Quero um sistema assim',
     prints: [
-      { src: 'projetos/azul-1.png', legenda: 'Painel de voos do dia' },
+      { src: 'projetos/atrazul-tela-1-login.webp', legenda: 'Tela de acesso da equipe' },
       { src: 'projetos/azul-2.png', legenda: 'Azuli sugerindo o motivo' },
       { src: 'projetos/azul-3.png', legenda: 'Confirmação dos motivos' },
       { src: 'projetos/azul-4.png', legenda: 'Relatório do dia' },
@@ -148,6 +148,32 @@ const PROJETOS = [
       { src: 'projetos/plannexus-1.png', legenda: 'Painel de eventos' },
       { src: 'projetos/plannexus-2.png', legenda: 'Página do evento' },
       { src: 'projetos/plannexus-3.png', legenda: 'Tarefas e financeiro' },
+    ],
+  },
+  {
+    id: 'nosso-cantinho',
+    nome: 'Nosso Cantinho',
+    chamada: 'Um cantinho online para casais passarem o tempo juntos',
+    formato: 'navegador',
+    tags: ['Projeto pessoal', 'Sistema web', 'Web app'],
+    resumo: 'Sistema web e web app de passatempo para casais: cartinhas, listas, calendário, memórias, cinema e jogos num só lugar.',
+    desafio: 'Mensagem num app, fotos em outro, filme combinado em outro. As coisas do casal ficam espalhadas e se perdem.',
+    solucao: 'Um espaço só dos dois, no computador e no celular. Dá para escrever cartinhas, guardar memórias, assistir a um vídeo do YouTube juntos com chat e jogar sem sair do site.',
+    funcionalidades: [
+      'Cartinhas com rascunhos, enviadas e recebidas',
+      'Cinema para assistir junto, com chat',
+      'Pergunta do dia, jogo da velha, forca e quadro branco',
+    ],
+    ficha: { Tipo: 'Projeto pessoal', Autor: 'Luiz Miguel' },
+    link: '',
+    cor: '#1F56C4',
+    botao: 'Quero um sistema assim',
+    prints: [
+      { src: 'projetos/nosso-cantinho-capa.webp', legenda: 'Telas do Nosso Cantinho: início, cartinhas, cinema e diversão' },
+      { src: 'projetos/nosso-cantinho-inicio.webp', legenda: 'Início' },
+      { src: 'projetos/nosso-cantinho-cartinhas.webp', legenda: 'Cartinhas' },
+      { src: 'projetos/nosso-cantinho-cinema.webp', legenda: 'Cinema' },
+      { src: 'projetos/nosso-cantinho-diversao.webp', legenda: 'Diversão' },
     ],
   },
 ];
@@ -278,7 +304,7 @@ function destaqueHTML(p) {
   const projetos = await Promise.all(PROJETOS.map(prepara));
   const destaque = projetos.find((p) => p.formato === 'celular' && p.okPrints.length);
   if (destaque) vitrine(destaque);
-  if ($('grade-destaques')) { $('grade-destaques').innerHTML = projetos.map(destaqueHTML).join(''); }
+  if ($('grade-destaques')) { $('grade-destaques').innerHTML = projetos.slice(0, 4).map(destaqueHTML).join(''); } // só os 4 primeiros; o resto fica na página Projetos
   const lista = $('lista-projetos');
   if (lista) {
     projetos.forEach((p) => lista.appendChild(caseHTML(p)));

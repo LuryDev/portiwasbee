@@ -248,12 +248,13 @@ section > .formas { position: absolute; inset: 0; max-width: none; margin: 0; ov
 .nav-barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #EFEDE5; }
 .nav-barra i { width: 10px; height: 10px; border-radius: 50%; }
 .nav-barra i:nth-child(1) { background: var(--vermelho); } .nav-barra i:nth-child(2) { background: var(--laranja); } .nav-barra i:nth-child(3) { background: var(--amarelo); }
-.tela { display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 16 / 10; background: var(--cor, var(--azure)); cursor: zoom-in; }
-.tela img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tela { display: block; width: 100%; padding: 0; border: 0; background: var(--cor, var(--azure)); cursor: zoom-in; }
+.tela img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; } /* tela principal no formato original, sem cortar */
 .telas-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .telas-extra figure { margin: 0; }
 .tela-p { display: block; width: 100%; padding: 0; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; background: var(--cor, var(--azure)); cursor: zoom-in; aspect-ratio: 954 / 588; }
-.tela-p img { width: 100%; height: 100%; object-fit: cover; }
+.tela-p { background: #fff; }
+.tela-p img { width: 100%; height: 100%; object-fit: contain; } /* telas de formatos diferentes aparecem inteiras */
 .telas-extra figcaption { margin-top: 6px; font-size: 14px; color: var(--suave); }
 
 .case-info .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
