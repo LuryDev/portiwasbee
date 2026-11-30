@@ -65,6 +65,7 @@ img { max-width: 100%; display: block; }
 :focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; border-radius: 6px; }
 .pular { position: absolute; left: -999px; top: 8px; z-index: 99; background: var(--amarelo); color: var(--azure); padding: 8px 14px; border-radius: 8px; }
 .pular:focus { left: 8px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 section { position: relative; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 48px); }
 section > * { position: relative; max-width: var(--max); margin-left: auto; margin-right: auto; }
 
@@ -130,6 +131,16 @@ section > .formas { position: absolute; inset: 0; max-width: none; margin: 0; ov
 .hero-vitrine .celular:nth-child(2) { left: 31%; top: 0; z-index: 2; }
 .hero-vitrine .celular:nth-child(3) { left: 58%; top: 12%; transform: rotate(8deg); }
 @media (max-width: 960px) { .hero-vitrine { max-width: 520px; width: 100%; margin: 0 auto; } }
+/* O único movimento do topo: os celulares sobem para o lugar, um de cada vez, quando as telas terminam de carregar.
+   Usa a propriedade "translate" para não mexer na inclinação de cada celular. Sem animação se o visitante pediu menos movimento. */
+@keyframes sobe { from { opacity: 0; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-vitrine .celular { opacity: 0; }
+  .hero-vitrine.entra .celular { animation: sobe .9s cubic-bezier(.2, .8, .25, 1) both; }
+  .hero-vitrine.entra .celular:nth-child(1) { animation-delay: .05s; }
+  .hero-vitrine.entra .celular:nth-child(3) { animation-delay: .2s; }
+  .hero-vitrine.entra .celular:nth-child(2) { animation-delay: .35s; }
+}
 
 /* ---------- Cabeçalho das seções ---------- */
 .sec-cabeca { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: 48px; }
@@ -167,6 +178,13 @@ section > .formas { position: absolute; inset: 0; max-width: none; margin: 0; ov
 .destaque-txt { display: grid; gap: 8px; justify-items: start; padding: 22px 24px 26px; }
 .destaque-txt h3 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
 .destaque-txt p { color: var(--suave); }
+/* quantidade ímpar de projetos: o último ocupa a linha inteira, com a imagem ao lado do texto */
+@media (min-width: 761px) {
+  .destaque:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .destaque:last-child:nth-child(odd) .destaque-img { flex: 1.2 1 0; aspect-ratio: auto; min-height: 340px; }
+  .destaque:last-child:nth-child(odd) .destaque-txt { flex: 1 1 0; align-content: center; padding: clamp(28px, 4vw, 56px); }
+  .destaque:last-child:nth-child(odd) .destaque-txt h3 { font-size: clamp(30px, 3.4vw, 42px); }
+}
 
 /* ---------- Tags e prêmio ---------- */
 .tag { font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 999px; background: var(--fundo-alt); color: var(--titulo); border: 1px solid var(--linha); }
@@ -179,14 +197,13 @@ section > .formas { position: absolute; inset: 0; max-width: none; margin: 0; ov
 /* ---------- Por que (seção índigo) ---------- */
 .porque { background: var(--escuro); color: var(--escuro-txt); overflow: hidden; }
 .porque-abelha { position: absolute; right: max(-60px, calc(50% - 760px)); top: 50%; width: clamp(240px, 32vw, 460px); max-width: none; margin: 0; transform: translateY(-50%) rotate(12deg); opacity: .12; pointer-events: none; }
-.porque h2 { color: #F5F3EB; margin-bottom: 40px; }
-.motivos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.motivos li { padding: 26px 24px; border-radius: var(--raio); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
-.motivos li::before { content: ''; display: block; width: 34px; height: 8px; border-radius: 4px; margin-bottom: 18px; background: var(--vermelho); }
-.motivos li:nth-child(2)::before { background: var(--laranja); }
-.motivos li:nth-child(3)::before { background: var(--amarelo); }
-.motivos h3 { color: #F5F3EB; margin-bottom: 6px; }
-@media (max-width: 760px) { .motivos { grid-template-columns: 1fr; } }
+.porque h2 { color: #F5F3EB; margin-bottom: 48px; }
+/* três frases grandes lado a lado, sem caixas */
+.motivos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(32px, 5vw, 72px); }
+.motivos h3 { color: #F5F3EB; font-size: clamp(26px, 3vw, 38px); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; margin-bottom: 14px; }
+.motivos h3 { text-wrap: balance; }
+.motivos p { max-width: 20em; text-wrap: pretty; }
+@media (max-width: 760px) { .motivos { grid-template-columns: 1fr; gap: 36px; } }
 
 /* ---------- Processo ---------- */
 .passos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: p; }

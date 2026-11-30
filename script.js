@@ -5,11 +5,14 @@
    3) PROJETOS: para adicionar, copie o bloco do Plannexus.
       Aparecem na ordem da lista (página Projetos e destaques do início).
       O topo do início usa o primeiro com formato 'celular'.
+      Prints: coloque os arquivos na pasta projetos/ (de preferência .webp,
+      que é leve) e confira se o nome no 'src' é igual ao do arquivo.
+      Se 'link' tiver um endereço, aparece o botão "Ver no ar".
    4) DÚVIDAS: perguntas frequentes da página inicial
    ========================================================== */
 
 const CONTATOS = {
-  whatsapp: '',   // só números, com DDI e DDD. Ex.: '5511987654321' (liga o formulário e o botão flutuante)
+  whatsapp: '5513996460498',   // só números, com DDI e DDD. Ex.: '5511987654321' (liga o formulário e o botão flutuante)
   email: '',      // ex.: 'contato@wasbee.com.br'
   instagram: '',  // só o usuário, sem @
 };
@@ -65,15 +68,15 @@ const PROJETOS = [
       'Entender o mesmo problema escrito de jeitos diferentes',
     ],
     ficha: { 'Para quem': 'Companhia aérea', Ano: '2026' },
-    link: '',                      // endereço do site (guardado para uso futuro)
+    link: '',                      // endereço do site; se preencher, aparece o botão "Ver no ar"
     cor: '#0A1B4D',
     botao: 'Quero um sistema assim',
     prints: [
       { src: 'projetos/atrazul-tela-1-login.webp', legenda: 'Tela de acesso da equipe' },
-      { src: 'projetos/azul-2.png', legenda: 'Azuli sugerindo o motivo' },
-      { src: 'projetos/azul-3.png', legenda: 'Confirmação dos motivos' },
-      { src: 'projetos/azul-4.png', legenda: 'Relatório do dia' },
-      { src: 'projetos/azul-certificado.png', legenda: 'Certificado de 1º lugar' },
+      { src: 'projetos/azul-2.webp', legenda: 'Azuli sugerindo o motivo' },
+      { src: 'projetos/azul-3.webp', legenda: 'Confirmação dos motivos' },
+      { src: 'projetos/azul-4.webp', legenda: 'Relatório do dia' },
+      { src: 'projetos/azul-certificado.webp', legenda: 'Certificado de 1º lugar' },
     ],
   },
   {
@@ -81,7 +84,7 @@ const PROJETOS = [
     nome: 'Analytica',
     chamada: 'Recrutamento com ajuda de inteligência artificial',
     formato: 'navegador',
-    tags: ['Recrutamento', 'Inteligência artificial', 'Sistema web'],
+    tags: ['Recrutamento', 'Inteligência artificial', 'Sistema on-line'],
     resumo: 'Sistema para empresas contratarem com mais precisão: organiza as vagas e analisa currículos com ajuda de inteligência artificial.',
     desafio: 'Uma vaga pode receber centenas de currículos. Ler um por um leva dias, e a escolha acaba dependendo de impressão.',
     solucao: 'O Analytica lê os currículos, compara com o que a vaga pede e mostra por que cada candidato combina ou não. A decisão continua com o recrutador, agora com dados.',
@@ -95,9 +98,9 @@ const PROJETOS = [
     cor: '#1A2FC4',
     botao: 'Quero um sistema assim',
     prints: [
-      { src: 'projetos/analytica-1.png', legenda: 'Página inicial' },
-      { src: 'projetos/analytica-2.png', legenda: 'Por que usar o Analytica' },
-      { src: 'projetos/analytica-3.png', legenda: 'Triagem de currículos' },
+      { src: 'projetos/analytica-1.webp', legenda: 'Página inicial' },
+      { src: 'projetos/analytica-2.webp', legenda: 'Por que usar o Analytica' },
+      { src: 'projetos/analytica-3.webp', legenda: 'Triagem de currículos' },
     ],
   },
   {
@@ -119,11 +122,11 @@ const PROJETOS = [
     cor: '#0058CC',
     botao: 'Quero um site assim',
     prints: [
-      { src: 'projetos/aumor-1.png', legenda: 'Página inicial' },
-      { src: 'projetos/aumor-2.png', legenda: 'Sobre a clínica' },
-      { src: 'projetos/aumor-3.png', legenda: 'Serviços' },
-      { src: 'projetos/aumor-4.png', legenda: 'Mural de pets' },
-      { src: 'projetos/aumor-5.png', legenda: 'Contato e agendamento' },
+      { src: 'projetos/aumor-1.webp', legenda: 'Página inicial' },
+      { src: 'projetos/aumor-2.webp', legenda: 'Sobre a clínica' },
+      { src: 'projetos/aumor-3.webp', legenda: 'Serviços' },
+      { src: 'projetos/aumor-4.webp', legenda: 'Mural de pets' },
+      { src: 'projetos/aumor-5.webp', legenda: 'Contato e agendamento' },
     ],
   },
   {
@@ -145,9 +148,9 @@ const PROJETOS = [
     cor: '#4B2BB8',
     botao: 'Quero um app assim',
     prints: [
-      { src: 'projetos/plannexus-1.png', legenda: 'Painel de eventos' },
-      { src: 'projetos/plannexus-2.png', legenda: 'Página do evento' },
-      { src: 'projetos/plannexus-3.png', legenda: 'Tarefas e financeiro' },
+      { src: 'projetos/plannexus-1.webp', legenda: 'Painel de eventos' },
+      { src: 'projetos/plannexus-2.webp', legenda: 'Página do evento' },
+      { src: 'projetos/plannexus-3.webp', legenda: 'Tarefas e financeiro' },
     ],
   },
   {
@@ -155,8 +158,8 @@ const PROJETOS = [
     nome: 'Nosso Cantinho',
     chamada: 'Um cantinho online para casais passarem o tempo juntos',
     formato: 'navegador',
-    tags: ['Projeto pessoal', 'Sistema web', 'Web app'],
-    resumo: 'Sistema web e web app de passatempo para casais: cartinhas, listas, calendário, memórias, cinema e jogos num só lugar.',
+    tags: ['Projeto pessoal', 'Site e aplicativo', 'Para casais'],
+    resumo: 'Site e aplicativo para casais passarem o tempo juntos: cartinhas, listas, calendário, memórias, cinema e jogos num só lugar.',
     desafio: 'Mensagem num app, fotos em outro, filme combinado em outro. As coisas do casal ficam espalhadas e se perdem.',
     solucao: 'Um espaço só dos dois, no computador e no celular. Dá para escrever cartinhas, guardar memórias, assistir a um vídeo do YouTube juntos com chat e jogar sem sair do site.',
     funcionalidades: [
@@ -167,7 +170,7 @@ const PROJETOS = [
     ficha: { Tipo: 'Projeto pessoal', Autor: 'Luiz Miguel' },
     link: '',
     cor: '#1F56C4',
-    botao: 'Quero um sistema assim',
+    botao: 'Quero algo assim',
     prints: [
       { src: 'projetos/nosso-cantinho-capa.webp', legenda: 'Telas do Nosso Cantinho: início, cartinhas, cinema e diversão' },
       { src: 'projetos/nosso-cantinho-inicio.webp', legenda: 'Início' },
@@ -188,7 +191,6 @@ const DUVIDAS = [
 
 /* ---------------- daqui para baixo não precisa mexer ---------------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const existe = (src) => new Promise((ok) => { if (!src) return ok(false); const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = src; });
 const $ = (id) => document.getElementById(id);
 const zapNumero = CONTATOS.whatsapp.replace(/\D/g, '');
 const linkZap = (texto) => `https://wa.me/${zapNumero}?text=${encodeURIComponent(texto)}`;
@@ -229,17 +231,19 @@ $('zoom-fechar').addEventListener('click', () => zoom.close());
 zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
 
 // ---- Projetos ----
-async function prepara(p) {
-  const lista = (p.prints || []).map((x) => (typeof x === 'string' ? { src: x, legenda: '' } : x));
-  const ok = (await Promise.all(lista.map(async (x) => ((await existe(x.src)) ? x : null)))).filter(Boolean);
-  return { ...p, okPrints: ok };
+function prepara(p) {
+  const lista = (p.prints || []).filter(Boolean).map((x) => (typeof x === 'string' ? { src: x, legenda: '' } : x)).filter((x) => x.src);
+  return { ...p, okPrints: lista };
 }
 
+// Topo do início: os celulares sobem para o lugar quando as telas terminam de carregar (uma vez só)
 function vitrine(p) {
   const v = $('vitrine');
   const tres = p.okPrints.slice(0, 3);
   if (!v || !tres.length) return;
   v.innerHTML = tres.map((x) => `<div class="celular"><img src="${esc(x.src)}" alt="" /></div>`).join('');
+  const imagens = [...v.querySelectorAll('img')].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
+  Promise.race([Promise.all(imagens), new Promise((r) => setTimeout(r, 1500))]).then(() => v.classList.add('entra'));
 }
 
 // capa com o nome do projeto, usada enquanto não houver prints
@@ -278,6 +282,7 @@ function caseHTML(p) {
       ${p.ficha ? `<dl class="ficha">${Object.entries(p.ficha).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
       <div class="acoes">
         <a class="btn btn-laranja" href="index.html#orcamento" data-zap="${esc(`Oi, WasBee! Vi o ${p.nome} no site e quero algo parecido.`)}">${esc(p.botao || 'Quero um projeto assim')}</a>
+        ${p.link ? `<a class="btn btn-contorno-escuro" href="${esc(p.link)}" target="_blank" rel="noopener">Ver no ar<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}
       </div>
     </div>`;
   el.querySelectorAll('[data-zoom-src]').forEach((b) => b.addEventListener('click', () => abrirZoom(b.dataset.zoomSrc, b.getAttribute('aria-label'))));
@@ -299,12 +304,12 @@ function destaqueHTML(p) {
     </a>`;
 }
 
-(async () => {
+(() => {
   if (!$('vitrine') && !$('grade-destaques') && !$('lista-projetos')) return;
-  const projetos = await Promise.all(PROJETOS.map(prepara));
+  const projetos = PROJETOS.map(prepara);
   const destaque = projetos.find((p) => p.formato === 'celular' && p.okPrints.length);
   if (destaque) vitrine(destaque);
-  if ($('grade-destaques')) { $('grade-destaques').innerHTML = projetos.slice(0, 4).map(destaqueHTML).join(''); } // só os 4 primeiros; o resto fica na página Projetos
+  if ($('grade-destaques')) { $('grade-destaques').innerHTML = projetos.map(destaqueHTML).join(''); } // todos os projetos; se a quantidade for ímpar, o último ocupa a linha inteira
   const lista = $('lista-projetos');
   if (lista) {
     projetos.forEach((p) => lista.appendChild(caseHTML(p)));
